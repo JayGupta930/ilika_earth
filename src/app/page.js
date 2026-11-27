@@ -14,10 +14,11 @@ export const metadata = createPageMetadata({
 export default function Home() {
   return (
     <div className="font-sans min-h-screen">
+      <link rel="preload" as="image" href="/Image/heroone-optimized.webp" fetchPriority="high" />
       {/* Hero Section */}
       <div
         className="relative min-h-screen overflow-hidden bg-cover bg-center bg-no-repeat py-20"
-        style={{ backgroundImage: "url('/Image/heroone.jpg')" }}
+        style={{ backgroundImage: "url('/Image/heroone-optimized.webp')" }}
       >
         <div className="absolute inset-0 bg-white/10" aria-hidden="true" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">

@@ -72,6 +72,16 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-white pt-16">
+      {submitStatus === 'success' && (
+        <div role="status" aria-live="polite" className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-[100] flex items-start gap-3 rounded-lg border border-green-300 bg-white px-5 py-4 text-green-900 shadow-xl">
+          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
+          <div className="flex-1">
+            <p className="font-semibold">Message sent successfully!</p>
+            <p className="text-sm text-gray-600">We'll get back to you as soon as possible.</p>
+          </div>
+          <button type="button" onClick={() => setSubmitStatus(null)} aria-label="Dismiss notification" className="text-gray-500 hover:text-gray-900 text-xl leading-none">×</button>
+        </div>
+      )}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         {/* Header */}
         <div className="text-center mb-16">
@@ -161,13 +171,6 @@ export default function Contact() {
           <div className="lg:col-span-2">
             <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h2>
-
-              {submitStatus === 'success' && (
-                <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mb-6">
-                  <p className="font-medium">Message sent successfully.</p>
-                  <p className="text-sm">We'll get back to you as soon as possible.</p>
-                </div>
-              )}
 
               {submitStatus === 'error' && (
                 <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mb-6">
@@ -291,6 +294,12 @@ export default function Contact() {
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                        e.preventDefault();
+                        if (!isSubmitting) e.currentTarget.form.requestSubmit();
+                      }
+                    }}
                     rows={6}
                     className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all resize-none text-gray-900"
                     placeholder="Your message..."
